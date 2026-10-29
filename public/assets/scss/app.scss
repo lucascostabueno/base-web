@@ -1,0 +1,41 @@
+@import "config/variables";
+@import "config/theme-config";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import "structure/sidenav";
+@import "structure/topbar";
+
+@import "components/reboot";
+@import "components/buttons";
+@import "components/card";
+@import "components/forms";
+@import "components/print";
+@import "components/helper";
+
+@import "plugins/swiper";
+@import "plugins/simplebar";
+@import "plugins/prismjs";
+@import "plugins/sweetalert2";
+@import "plugins/sortablejs";
+@import "plugins/tour";
+@import "plugins/glightbox";
+@import "plugins/tippy-tooltip";
+
+@import "plugins/apexcharts";
+
+@import "plugins/dropzone";
+@import "plugins/range-slider";
+@import "plugins/flatpicker";
+@import "plugins/colorpicker";
+@import "plugins/choices";
+@import "plugins/quilljs";
+
+@import "plugins/gridjs";
+
+@import "plugins/vector-maps";
+@import "plugins/google-map";
+
+@import "plugins/fullcalendar";

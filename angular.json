@@ -2,7 +2,7 @@
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
   "cli": {
-    "packageManager": "npm"
+    "packageManager": "pnpm"
   },
   "newProjectRoot": "projects",
   "projects": {
@@ -32,8 +32,15 @@
             "styles": [
               "src/styles.scss"
             ],
+            "stylePreprocessorOptions": {
+              "includePaths": [
+                "public/assets/scss"
+              ]
+            },
             "scripts": [
-              "node_modules/preline/dist/preline.js"
+              "node_modules/preline/dist/preline.js",
+              "public/assets/js/config.js",
+              "public/assets/js/app.js"
             ]
           },
           "configurations": {
