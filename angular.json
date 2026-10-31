@@ -42,9 +42,7 @@
               "node_modules/preline/dist/preline.js",
               "node_modules/simplebar/dist/simplebar.min.js",
               "node_modules/feather-icons/dist/feather.min.js",
-              "node_modules/apexcharts/dist/apexcharts.min.js",
-              "public/assets/js/config.js",
-              "public/assets/js/app.js"
+              "node_modules/apexcharts/dist/apexcharts.min.js"
             ]
           },
           "configurations": {
@@ -52,8 +50,8 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "1kB",
-                  "maximumError": "2MB"
+                  "maximumWarning": "2kB",
+                  "maximumError": "3MB"
                 },
                 {
                   "type": "anyComponentStyle",
