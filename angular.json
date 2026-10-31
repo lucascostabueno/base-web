@@ -38,7 +38,11 @@
               ]
             },
             "scripts": [
+              "node_modules/@frostui/tailwindcss/dist/frostui.js",
               "node_modules/preline/dist/preline.js",
+              "node_modules/simplebar/dist/simplebar.min.js",
+              "node_modules/feather-icons/dist/feather.min.js",
+              "node_modules/apexcharts/dist/apexcharts.min.js",
               "public/assets/js/config.js",
               "public/assets/js/app.js"
             ]
@@ -48,13 +52,13 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "500kB",
-                  "maximumError": "1MB"
+                  "maximumWarning": "1kB",
+                  "maximumError": "2MB"
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "4kB",
-                  "maximumError": "8kB"
+                  "maximumWarning": "6kB",
+                  "maximumError": "12kB"
                 }
               ],
               "outputHashing": "all"

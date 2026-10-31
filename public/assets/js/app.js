@@ -15,22 +15,24 @@ class App {
         // Back To Top
         const mybutton = document.querySelector('[data-toggle="back-to-top"]');
 
-        window.addEventListener('scroll', function () {
-            if (window.pageYOffset > 72) {
-                mybutton.classList.add('flex');
-                mybutton.classList.remove('hidden');
+        if (mybutton) {
+          window.addEventListener('scroll', function () {
+              if (window.pageYOffset > 72) {
+                  mybutton.classList.add('flex');
+                  mybutton.classList.remove('hidden');
 
-            } else {
-                mybutton.classList.remove('flex');
-                mybutton.classList.add('hidden');
-                
-            }
-        });
+              } else {
+                  mybutton.classList.remove('flex');
+                  mybutton.classList.add('hidden');
 
-        mybutton.addEventListener('click', function (e) {
-            e.preventDefault();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
+              }
+          });
+
+          mybutton.addEventListener('click', function (e) {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        }
     }
 
     // Topbar Fullscreen Button
