@@ -1,4 +1,3 @@
-import { Service } from '@angular/core';
-
-@Service()
-export class UserConstants {}
+export const USER_CONSTANTS = {
+  API_URL: 'api/users',
+} as const;

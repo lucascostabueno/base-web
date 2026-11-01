@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { UserFilter } from './user-filter';
+import { UserFilterComponent } from './user-filter.component';
 
-describe('UserFilter', () => {
-  let component: UserFilter;
-  let fixture: ComponentFixture<UserFilter>;
+describe('UserFilterComponent', () => {
+  let component: UserFilterComponent;
+  let fixture: ComponentFixture<UserFilterComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [UserFilter],
+      imports: [UserFilterComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(UserFilter);
+    fixture = TestBed.createComponent(UserFilterComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

@@ -6,4 +6,4 @@ import { Component } from '@angular/core';
   styleUrl: './user-filter.component.scss',
   templateUrl: './user-filter.component.html',
 })
-export class UserFilter {}
+export class UserFilterComponent {}

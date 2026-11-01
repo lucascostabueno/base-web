@@ -6,4 +6,4 @@ import { Component } from '@angular/core';
   styleUrl: './user-form.component.scss',
   templateUrl: './user-form.component.html',
 })
-export class UserForm {}
+export class UserFormComponent {}
