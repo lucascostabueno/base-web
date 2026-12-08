@@ -9,12 +9,53 @@ export const routes: Routes = [
       {
         path: '',
         redirectTo: 'dashboard',
-        pathMatch: 'full'
+        pathMatch: 'full',
       },
       {
         path: 'dashboard',
-        loadComponent: () => import('./modules/dashboard/dashboard.component').then(m => m.DashboardComponent)
-      }
-    ]
-  }
+        loadChildren: () =>
+          import('@modules/dashboard/dashboard.routes').then(
+            (m) => m.DASHBOARD_ROUTES,
+          ),
+      },
+      {
+        path: 'cadastros',
+        children: [
+          {
+            path: 'colaboradores',
+            loadChildren: () =>
+              import('@modules/registration/employee/employee.routes').then(
+                (m) => m.EMPLOYEE_ROUTES,
+              ),
+          },
+        ],
+      },
+      {
+        path: 'configuracoes',
+        children: [
+          {
+            path: 'perfis',
+            loadChildren: () =>
+              import('@modules/setting/profile/profile.routes').then(
+                (m) => m.PROFILE_ROUTES,
+              ),
+          },
+          {
+            path: 'usuarios',
+            loadChildren: () =>
+              import('@modules/setting/user/user.routes').then(
+                (m) => m.USER_ROUTES,
+              ),
+          },
+          {
+            path: 'empresas',
+            loadChildren: () =>
+              import('@modules/setting/company/company.routes').then(
+                (m) => m.COMPANY_ROUTES,
+              ),
+          },
+        ],
+      },
+    ],
+  },
 ];
