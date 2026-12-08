@@ -1,0 +1,14 @@
+<div [class]="isDisabled() ? 'opacity-75' : 'form-check'">
+  <input
+    type="radio"
+    [id]="inputId()"
+    [name]="name()"
+    [value]="optionValue()"
+    [class]="radioClass()"
+    [checked]="isChecked()"
+    [disabled]="isDisabled()"
+    (change)="handleSelect()"
+    (blur)="handleBlur()"
+  />
+  <label class="ms-1.5" [attr.for]="inputId()">{{ label() }}</label>
+</div>

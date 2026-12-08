@@ -2,7 +2,7 @@ const colors = require('tailwindcss/colors')
 
 module.exports = {
     content: [
-        "./src/**/*.{html,js}",
+        "./src/**/*.{html,ts,js}",
         "node_modules/@frostui/tailwindcss/dist/*.js"
     ],
     darkMode: ['class', '[data-mode="dark"]'],

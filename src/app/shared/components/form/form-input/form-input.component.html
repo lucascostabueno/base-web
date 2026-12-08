@@ -1,0 +1,21 @@
+<div>
+  @if (label()) {
+    <label
+      [attr.for]="inputId()"
+      class="text-gray-800 text-sm font-medium inline-block mb-2"
+    >
+      {{ label() }}
+    </label>
+  }
+  <input
+    [id]="inputId()"
+    [type]="type()"
+    [name]="name()"
+    [placeholder]="placeholder()"
+    [disabled]="isDisabled()"
+    [value]="value()"
+    [class]="inputClass()"
+    (input)="handleInput($event)"
+    (blur)="handleBlur()"
+  />
+</div>

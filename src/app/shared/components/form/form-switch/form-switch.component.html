@@ -1,0 +1,13 @@
+<div class="flex items-center" [class.opacity-60]="isDisabled()">
+  <input
+    type="checkbox"
+    role="switch"
+    [id]="inputId()"
+    [class]="switchClass()"
+    [checked]="checked()"
+    [disabled]="isDisabled()"
+    (change)="handleChange($event)"
+    (blur)="handleBlur()"
+  />
+  <label class="ms-1.5" [attr.for]="inputId()">{{ label() }}</label>
+</div>

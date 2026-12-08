@@ -1,0 +1,12 @@
+<div [class]="isDisabled() ? 'opacity-75' : 'form-check'">
+  <input
+    type="checkbox"
+    [id]="inputId()"
+    [class]="checkboxClass()"
+    [checked]="checked()"
+    [disabled]="isDisabled()"
+    (change)="handleChange($event)"
+    (blur)="handleBlur()"
+  />
+  <label class="ms-1.5" [attr.for]="inputId()">{{ label() }}</label>
+</div>

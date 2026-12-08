@@ -1,0 +1,23 @@
+<div>
+  @if (label()) {
+    <label
+      [attr.for]="inputId()"
+      class="text-gray-800 text-sm font-medium inline-block mb-2"
+    >
+      {{ label() }}
+    </label>
+  }
+  <div class="flex">
+    <textarea
+      [id]="inputId()"
+      [name]="name()"
+      [rows]="rows()"
+      [placeholder]="placeholder()"
+      [disabled]="isDisabled()"
+      [value]="value()"
+      [class]="textareaClass()"
+      (input)="handleInput($event)"
+      (blur)="handleBlur()"
+    ></textarea>
+  </div>
+</div>
