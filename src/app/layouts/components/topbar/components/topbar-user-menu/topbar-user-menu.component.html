@@ -1,0 +1,54 @@
+<div class="relative" data-topbar-dropdown>
+    <button
+        type="button"
+        class="nav-link"
+        aria-label="Menu do usuário"
+        [attr.aria-expanded]="isOpen()"
+        (click)="toggle.emit()"
+    >
+        <img
+            [src]="user().avatarUrl"
+            [alt]="user().name"
+            class="rounded-full h-10"
+        >
+    </button>
+
+    @if (isOpen()) {
+        <div class="absolute end-0 top-full mt-2 w-52 z-50 bg-white shadow-lg border rounded-lg p-2 border-gray-200 dark:border-gray-700 dark:bg-gray-800">
+            <div class="px-3 py-2 border-b border-gray-200 dark:border-gray-700 mb-1">
+                <p class="text-sm font-semibold text-gray-800 dark:text-gray-200 truncate">
+                    {{ user().name }}
+                </p>
+                <p class="text-xs text-gray-500 dark:text-gray-400 truncate">
+                    {{ user().role }}
+                </p>
+            </div>
+
+            <a
+                class="flex items-center py-2 px-3 rounded-md text-sm text-gray-800 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-gray-300"
+                routerLink="/configuracoes/usuarios"
+                (click)="closeMenu.emit()"
+            >
+                <i class="mgc_user_2_line me-2"></i>
+                <span>Usuários</span>
+            </a>
+            <a
+                class="flex items-center py-2 px-3 rounded-md text-sm text-gray-800 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-gray-300"
+                routerLink="/configuracoes/empresas"
+                (click)="closeMenu.emit()"
+            >
+                <i class="mgc_settings_3_line me-2"></i>
+                <span>Empresas</span>
+            </a>
+            <hr class="my-2 -mx-2 border-gray-200 dark:border-gray-700">
+            <button
+                type="button"
+                class="w-full flex items-center py-2 px-3 rounded-md text-sm text-gray-800 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-gray-300"
+                (click)="logout.emit()"
+            >
+                <i class="mgc_exit_line me-2"></i>
+                <span>Sair</span>
+            </button>
+        </div>
+    }
+</div>

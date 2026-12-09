@@ -15,13 +15,8 @@ O base-web é a base frontend em Angular 22 e TypeScript 6, estruturada para man
 
 Comandos padrão:
 
-```
-pnpm install
-pnpm start        # ng serve
-pnpm build        # ng build
-pnpm test         # ng test
+pnpm install pnpm start # ng serve pnpm build # ng build pnpm test # ng test
 
-```
 
 ---
 
@@ -45,6 +40,14 @@ Cada módulo em `@modules/<contexto>/<entidade>` deve seguir uma organização p
 * `services/`: serviços do domínio estendendo `BaseService` / `BaseReadService` quando aplicável (`*.service.ts`, `*.service.spec.ts`)
 * `<entidade>-list/`, `<entidade>-filter/`, `<entidade>-form/`: componentes standalone divididos por responsabilidade
 
+### Convenção Dentro de `@core` e `@layouts`
+
+* `models/*.model.ts`: contratos, tipos e interfaces (ex.: `@core/models/theme.model.ts`, `@layouts/components/topbar/models/topbar.model.ts`).
+* `constants/*.constants.ts`: constantes imutáveis com `as const`, chaves de storage, seletores, nomes de atributos/parâmetros, breakpoints, dados simulados e configurações padrão (ex.: `@core/constants/theme.constants.ts`, `@layouts/components/topbar/constants/topbar.constants.ts`).
+* `services/*.service.ts`: serviços focados em estado, regras de negócio e chamadas HTTP, sem acumular interfaces/tipos ou literais mágicos que pertençam a `models/` ou `constants/`.
+* `utils/*.util.ts`: funções puras e reutilizáveis.
+* `*.component.ts`: focados apenas em apresentação, interação de UI e orquestração de estado local/serviços, sem declarar tipos, mocks ou constantes inline.
+
 ---
 
 ## Padrões de Código e Estilo
@@ -52,17 +55,22 @@ Cada módulo em `@modules/<contexto>/<entidade>` deve seguir uma organização p
 * Formatação (Prettier): `printWidth: 80`, `semi: true`, `singleQuote: true`. Sempre manter o código formatado conforme o `.prettierrc`.
 * Tipagem estrita: Evitar `any` sempre que possível; tipar entradas, saídas, filtros, respostas e genéricos de forma explícita.
 * Nomenclatura:
-* Componentes terminam com `Component` na classe (ex.: `UserListComponent`) e usam kebab-case nos arquivos (`user-list.component.ts`).
-* Constantes de domínio são objetos imutáveis com `as const` (ex.: `USER_CONSTANTS`).
-* Utilitários puros ficam em `*.util.ts` (ex.: `isNotBlank` em `@core/utils/string.util.ts`).
-
-
+  * Componentes terminam com `Component` na classe (ex.: `UserListComponent`) e usam kebab-case nos arquivos (`user-list.component.ts`).
+  * Constantes de domínio são objetos imutáveis com `as const` (ex.: `USER_CONSTANTS`).
+  * Utilitários puros ficam em `*.util.ts` (ex.: `isNotBlank` em `@core/utils/string.util.ts`).
+* Separação estrita de responsabilidades por arquivo (`model`, `constants`, `service`, `component`):
+  * **Models (`models/`):** tipos, interfaces e contratos de dados.
+  * **Constants (`constants/`):** valores fixos, configurações padrão, chaves de `localStorage`, atributos `data-*`, breakpoints, seletores, mensagens e mocks (`as const`). Não extrair nomes nativos de APIs do navegador/Angular (como `'div'`, `'click'`, `'root'`).
+  * **Services (`services/`):** estado compartilhado, regras de negócio, integração com APIs e efeitos colaterais (DOM/storage).
+  * **Components (`*.component.ts`):** apenas estado de UI, bindings de template e delegação de ações para serviços.
+* Métodos coesos e nomes descritivos:
+  * Manter métodos e funções curtos e com responsabilidade única, evitando métodos grandes que acumulam múltiplas tarefas.
+  * Quebrar lógicas extensas ou etapas distintas em métodos auxiliares privados bem nomeados, deixando o fluxo principal fácil de ler.
+  * Usar nomes claros e autoexplicativos que indiquem exatamente a ação executada (ex.: `applyConfig`, `closeMobileSidenav`, `buildHttpParams`).
 * Reaproveitamento e zero duplicação:
-* Reaproveitar `BaseReadService` / `BaseService` para operações HTTP comuns e montagem de `HttpParams`.
-* Reaproveitar `createCrudRoutes` para rotas CRUD padronizadas (`''`, `'novo'`, `':id/editar'`, `':id'`).
-* Extrair lógicas repetidas de filtro, paginação ou validação para funções/métodos auxiliares em `@core`.
-
-
+  * Reaproveitar `BaseReadService` / `BaseService` para operações HTTP comuns e montagem de `HttpParams`.
+  * Reaproveitar `createCrudRoutes` para rotas CRUD padronizadas (`''`, `'novo'`, `':id/editar'`, `':id'`).
+  * Extrair lógicas repetidas de filtro, paginação ou validação para funções/métodos auxiliares em `@core`.
 
 ---
 
@@ -70,12 +78,26 @@ Cada módulo em `@modules/<contexto>/<entidade>` deve seguir uma organização p
 
 * Componentes Standalone: Todos os componentes devem ser standalone, declarando explicitamente apenas o que utilizam em `imports`.
 * Separação de responsabilidades:
-* Separar filtros (`*-filter`), listagens (`*-list`) e formulários (`*-form`) em componentes focados, evitando componentes monolíticos.
-* Extrair elementos visuais repetitivos (tabelas, badges, ações, campos de formulário, estados vazios) para `@shared`.
-
-
+  * Separar filtros (`*-filter`), listagens (`*-list`) e formulários (`*-form`) em componentes focados, evitando componentes monolíticos.
+  * Extrair elementos visuais repetitivos (tabelas, badges, ações, campos de formulário, estados vazios) para `@shared`.
 * Injeção de dependências: Preferir `inject()` nos serviços e componentes em vez de injeção excessiva via construtor, repassando dependências necessárias à classe base via `super(...)` quando houver herança.
 * Comunicação e estado: Manter o estado local nos componentes o mais simples e previsível possível, evitando subscrições manuais desnecessárias e vazamentos de memória.
+
+### Quando e Onde Criar Componentes
+
+* **Quando criar um novo componente:**
+  * Quando um bloco visual/interativo se repete em 2 ou mais telas/módulos.
+  * Quando um template ou componente começa a acumular múltiplas responsabilidades distintas (ex.: filtro, tabela, modal, cabeçalho de seção), dificultando a leitura e manutenção.
+* **Onde criar:**
+  * `@shared/components/`: componentes visuais reutilizáveis entre múltiplos módulos, sem acoplamento a regras de negócio específicas (ex.: tabelas, badges, botões de ação, campos de formulário, estados vazios, modais genéricos).
+  * `@layouts/components/`: componentes estruturais da casca global da aplicação (ex.: `topbar`, `sidenav`, `footer`).
+  * `@modules/<contexto>/<entidade>/`: componentes específicos daquele domínio (`<entidade>-list`, `<entidade>-filter`, `<entidade>-form` ou subcomponentes usados apenas naquela funcionalidade).
+
+### Utilitários do Sistema (`@core/utils`)
+
+* **Quando criar:** sempre que houver lógica pura, sem estado e sem dependência de APIs do Angular/DI (ex.: manipulação de strings, datas, números, máscaras, formatação, validações reutilizáveis).
+* **Como organizar:** agrupar por assunto em `@core/utils/<assunto>.util.ts` (ex.: `string.util.ts`, `date.util.ts`) com funções nomeadas e exportadas diretamente (`export function ...`), acompanhadas de testes unitários (`*.util.spec.ts`).
+* **Como usar:** antes de escrever validações ou formatações inline (como checar string vazia/em branco), verificar se já existe utilitário em `@core/utils` e importar via path alias (ex.: `import { isNotBlank } from '@core/utils/string.util';`). Não colocar lógica de negócio ou chamadas HTTP em `utils/`.
 
 ---
 

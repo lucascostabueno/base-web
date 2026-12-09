@@ -1,93 +1,179 @@
-import { Injectable, PLATFORM_ID, Inject } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-
-export interface LayoutConfig {
-  width: string;
-  position: string;
-}
-
-export interface ThemeConfig {
-  direction: string;
-  theme: string;
-  layout: LayoutConfig;
-  topbar: { color: string };
-  menu: { color: string };
-  sidenav: { view: string };
-}
+import {
+  computed,
+  DOCUMENT,
+  inject,
+  Injectable,
+  PLATFORM_ID,
+  signal,
+} from '@angular/core';
+import {
+  DEFAULT_THEME_CONFIG,
+  THEME_CONSTANTS,
+} from '@core/constants/theme.constants';
+import { ThemeConfig, ThemeMode } from '@core/models/theme.model';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class ThemeService {
-  private isBrowser: boolean;
+  private readonly document = inject(DOCUMENT);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
-  public defaultConfig: ThemeConfig = {
-    direction: 'ltr',
-    theme: 'light',
-    layout: {
-      width: 'default',
-      position: 'fixed'
-    },
-    topbar: { color: 'light' },
-    menu: { color: 'light' },
-    sidenav: { view: 'default' }
-  };
+  public readonly defaultConfig: ThemeConfig =
+    structuredClone(DEFAULT_THEME_CONFIG);
 
-  public config: ThemeConfig = JSON.parse(JSON.stringify(this.defaultConfig));
+  public config: ThemeConfig = structuredClone(this.defaultConfig);
 
-  constructor(@Inject(PLATFORM_ID) platformId: object) {
-    this.isBrowser = isPlatformBrowser(platformId);
+  private readonly themeState = signal<ThemeMode>(this.defaultConfig.theme);
+  public readonly theme = this.themeState.asReadonly();
+  public readonly isDarkMode = computed(
+    () => this.themeState() === THEME_CONSTANTS.MODES.DARK,
+  );
+
+  constructor() {
     if (this.isBrowser) {
       this.initConfig();
     }
   }
 
-  private initConfig() {
-    const html = document.documentElement;
-    const savedConfig = sessionStorage.getItem('__CONFIG__');
+  private initConfig(): void {
+    const html = this.document.documentElement;
+    const { ATTRIBUTES, MESSAGES, MODES, STORAGE_KEY } = THEME_CONSTANTS;
+    const savedConfig = localStorage.getItem(STORAGE_KEY);
 
-    this.config.direction = html.getAttribute('dir') || this.defaultConfig.direction;
-    this.config.theme = html.getAttribute('data-mode') || this.defaultConfig.theme;
-    this.config.layout.width = html.getAttribute('data-layout-width') || this.defaultConfig.layout.width;
-    this.config.layout.position = html.getAttribute('data-layout-position') || this.defaultConfig.layout.position;
-    this.config.topbar.color = html.getAttribute('data-topbar-color') || this.defaultConfig.topbar.color;
-    this.config.menu.color = html.getAttribute('data-menu-color') || this.defaultConfig.menu.color;
-    this.config.sidenav.view = html.getAttribute('data-sidenav-view') || this.defaultConfig.sidenav.view;
+    this.config.direction =
+      html.getAttribute(ATTRIBUTES.DIR) || this.defaultConfig.direction;
+    this.config.theme =
+      html.getAttribute(ATTRIBUTES.MODE) === MODES.DARK
+        ? MODES.DARK
+        : MODES.LIGHT;
+    this.config.layout.width =
+      html.getAttribute(ATTRIBUTES.LAYOUT_WIDTH) ||
+      this.defaultConfig.layout.width;
+    this.config.layout.position =
+      html.getAttribute(ATTRIBUTES.LAYOUT_POSITION) ||
+      this.defaultConfig.layout.position;
+    this.config.topbar.color =
+      html.getAttribute(ATTRIBUTES.TOPBAR_COLOR) ||
+      this.defaultConfig.topbar.color;
+    this.config.menu.color =
+      html.getAttribute(ATTRIBUTES.MENU_COLOR) || this.defaultConfig.menu.color;
+    this.config.sidenav.view =
+      html.getAttribute(ATTRIBUTES.SIDENAV_VIEW) ||
+      this.defaultConfig.sidenav.view;
 
     if (savedConfig !== null) {
       try {
-        this.config = JSON.parse(savedConfig);
+        const parsed = JSON.parse(savedConfig) as Partial<ThemeConfig>;
+        this.config = {
+          ...this.config,
+          ...parsed,
+          layout: { ...this.config.layout, ...parsed.layout },
+          topbar: { ...this.config.topbar, ...parsed.topbar },
+          menu: { ...this.config.menu, ...parsed.menu },
+          sidenav: { ...this.config.sidenav, ...parsed.sidenav },
+        };
       } catch (e) {
-        console.error('Erro ao processar configuração salva na sessão', e);
+        console.error(MESSAGES.PARSE_CONFIG_ERROR, e);
       }
     }
 
     this.applyConfig();
   }
 
-  public applyConfig() {
+  public applyConfig(): void {
     if (!this.isBrowser) return;
 
-    const html = document.documentElement;
+    const html = this.document.documentElement;
+    const { ATTRIBUTES, MOBILE_BREAKPOINT, SIDENAV, STORAGE_KEY } =
+      THEME_CONSTANTS;
 
-    html.setAttribute('dir', this.config.direction);
-    html.setAttribute('data-mode', this.config.theme);
-    html.setAttribute('data-layout-width', this.config.layout.width);
-    html.setAttribute('data-layout-position', this.config.layout.position);
-    html.setAttribute('data-topbar-color', this.config.topbar.color);
-    html.setAttribute('data-menu-color', this.config.menu.color);
+    html.setAttribute(ATTRIBUTES.DIR, this.config.direction);
+    html.setAttribute(ATTRIBUTES.MODE, this.config.theme);
+    html.setAttribute(ATTRIBUTES.LAYOUT_WIDTH, this.config.layout.width);
+    html.setAttribute(ATTRIBUTES.LAYOUT_POSITION, this.config.layout.position);
+    html.setAttribute(ATTRIBUTES.TOPBAR_COLOR, this.config.topbar.color);
+    html.setAttribute(ATTRIBUTES.MENU_COLOR, this.config.menu.color);
 
-    if (window.innerWidth <= 1140) {
-      html.setAttribute('data-sidenav-view', 'mobile');
+    if (window.innerWidth <= MOBILE_BREAKPOINT) {
+      html.setAttribute(ATTRIBUTES.SIDENAV_VIEW, SIDENAV.VIEWS.MOBILE);
     } else {
-      html.setAttribute('data-sidenav-view', this.config.sidenav.view);
+      this.closeMobileSidenav();
+      html.setAttribute(ATTRIBUTES.SIDENAV_VIEW, this.config.sidenav.view);
     }
 
-    sessionStorage.setItem('__CONFIG__', JSON.stringify(this.config));
+    this.themeState.set(this.config.theme);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(this.config));
   }
 
-  public setThemeMode(theme: 'light' | 'dark') {
-    this.config.theme = theme;
+  public toggleSidenav(): void {
+    if (!this.isBrowser) return;
+
+    const html = this.document.documentElement;
+    const { ATTRIBUTES, SIDENAV } = THEME_CONSTANTS;
+    const currentView = html.getAttribute(ATTRIBUTES.SIDENAV_VIEW);
+
+    if (currentView === SIDENAV.VIEWS.MOBILE) {
+      const isOpen = html.classList.toggle(SIDENAV.ENABLE_CLASS);
+      this.toggleBackdrop(isOpen);
+      return;
+    }
+
+    if (currentView === SIDENAV.VIEWS.HIDDEN) {
+      this.config.sidenav.view = SIDENAV.VIEWS.DEFAULT;
+    } else if (currentView === SIDENAV.VIEWS.HOVER) {
+      this.config.sidenav.view = SIDENAV.VIEWS.HOVER_ACTIVE;
+    } else if (currentView === SIDENAV.VIEWS.HOVER_ACTIVE) {
+      this.config.sidenav.view = SIDENAV.VIEWS.HOVER;
+    } else {
+      this.config.sidenav.view =
+        currentView === SIDENAV.VIEWS.SM
+          ? SIDENAV.VIEWS.DEFAULT
+          : SIDENAV.VIEWS.SM;
+    }
+
     this.applyConfig();
+  }
+
+  public closeMobileSidenav(): void {
+    if (!this.isBrowser) return;
+
+    this.document.documentElement.classList.remove(
+      THEME_CONSTANTS.SIDENAV.ENABLE_CLASS,
+    );
+    this.toggleBackdrop(false);
+  }
+
+  private toggleBackdrop(show: boolean): void {
+    const { BACKDROP_ID, BACKDROP_CLASSES } = THEME_CONSTANTS.SIDENAV;
+    const existing = this.document.getElementById(BACKDROP_ID);
+
+    if (!show) {
+      existing?.remove();
+      return;
+    }
+
+    if (existing) {
+      return;
+    }
+
+    const backdrop = this.document.createElement('div');
+    backdrop.id = BACKDROP_ID;
+    backdrop.className = BACKDROP_CLASSES;
+    backdrop.addEventListener('click', () => this.closeMobileSidenav());
+    this.document.body.appendChild(backdrop);
+  }
+
+  public setThemeMode(theme: ThemeMode): void {
+    this.config.theme = theme;
+    this.config.topbar.color = theme;
+    this.config.menu.color = theme;
+    this.applyConfig();
+  }
+
+  public toggleThemeMode(): void {
+    const { DARK, LIGHT } = THEME_CONSTANTS.MODES;
+    this.setThemeMode(this.config.theme === DARK ? LIGHT : DARK);
   }
 }
