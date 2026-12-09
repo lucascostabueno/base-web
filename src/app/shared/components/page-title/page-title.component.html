@@ -1,0 +1,36 @@
+<div class="flex justify-between items-center mb-6">
+    <h4 class="text-slate-900 dark:text-slate-200 text-lg font-medium">
+        {{ title() }}
+    </h4>
+
+    @if (breadcrumbs().length > 0) {
+        <nav
+            aria-label="Breadcrumb"
+            class="md:flex hidden items-center gap-2.5 text-sm font-semibold"
+        >
+            @for (item of breadcrumbs(); track item.label; let first = $first; let last = $last) {
+                <div class="flex items-center gap-2">
+                    @if (!first) {
+                        <i class="mgc_right_line text-lg flex-shrink-0 text-slate-400 rtl:rotate-180"></i>
+                    }
+
+                    @if (item.route && !last) {
+                        <a
+                            [routerLink]="item.route"
+                            class="text-sm font-medium text-slate-700 dark:text-slate-400 hover:text-primary"
+                        >
+                            {{ item.label }}
+                        </a>
+                    } @else {
+                        <span
+                            class="text-sm font-medium text-slate-700 dark:text-slate-400"
+                            [attr.aria-current]="last ? 'page' : null"
+                        >
+                            {{ item.label }}
+                        </span>
+                    }
+                </div>
+            }
+        </nav>
+    }
+</div>

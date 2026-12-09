@@ -5,6 +5,13 @@
     <app-topbar></app-topbar>
 
     <main class="flex-grow p-6">
+      @if (pageTitle(); as page) {
+        <app-page-title
+          [title]="page.title"
+          [breadcrumbs]="page.breadcrumbs ?? []"
+        />
+      }
+
       <router-outlet></router-outlet>
     </main>
 

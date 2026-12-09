@@ -5,5 +5,9 @@ export const DASHBOARD_ROUTES: Routes = [
   {
     path: '',
     component: DashboardComponent,
+    data: {
+      title: 'Dashboard',
+      breadcrumbs: [{ label: 'Início' }, { label: 'Dashboard' }],
+    },
   },
 ];
