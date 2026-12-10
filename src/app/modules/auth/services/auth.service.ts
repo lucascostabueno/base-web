@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { Observable, catchError, finalize, map, of, tap } from 'rxjs';
-import { AUTH_CONSTANTS } from '@modules/auth/constant/auth.constants';
+import { AUTH_CONSTANTS } from '@modules/auth/constants/auth.constants';
 import { LoginRequest } from '@modules/auth/models/login.request';
 import { LoginResponse } from '@modules/auth/models/login.response';
 import { LogoutRequest } from '@modules/auth/models/logout.request';

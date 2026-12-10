@@ -1,6 +1,6 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
-import { AUTH_CONSTANTS } from '@modules/auth/constant/auth.constants';
+import { AUTH_CONSTANTS } from '@modules/auth/constants/auth.constants';
 import { AuthService } from '@modules/auth/services/auth.service';
 
 export const guestGuard: CanActivateFn = () => {

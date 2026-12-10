@@ -16,7 +16,7 @@ import {
   switchMap,
   throwError,
 } from 'rxjs';
-import { AUTH_CONSTANTS } from '@modules/auth/constant/auth.constants';
+import { AUTH_CONSTANTS } from '@modules/auth/constants/auth.constants';
 import { AuthService } from '@modules/auth/services/auth.service';
 
 let refreshTokenRequest$: Observable<string> | null = null;

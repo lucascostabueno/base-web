@@ -3,7 +3,7 @@ import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
-import { AUTH_CONSTANTS } from '@modules/auth/constant/auth.constants';
+import { AUTH_CONSTANTS } from '@modules/auth/constants/auth.constants';
 import { AuthService } from '@modules/auth/services/auth.service';
 
 @Component({
