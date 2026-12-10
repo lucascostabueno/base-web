@@ -1,10 +1,19 @@
 import { Routes } from '@angular/router';
+import { authGuard } from '@core/guards/auth-guard';
+import { guestGuard } from '@core/guards/guest-guard';
 import { AdminLayoutComponent } from '@layouts/admin-layout/admin-layout.component';
 
 export const routes: Routes = [
   {
+    path: 'auth',
+    canActivate: [guestGuard],
+    loadChildren: () =>
+      import('@modules/auth/auth.routes').then((m) => m.AUTH_ROUTES),
+  },
+  {
     path: '',
     component: AdminLayoutComponent,
+    canActivate: [authGuard],
     children: [
       {
         path: '',

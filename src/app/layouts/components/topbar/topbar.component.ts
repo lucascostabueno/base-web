@@ -19,6 +19,7 @@ import {
   TopbarNotification,
   TopbarUser,
 } from '@layouts/components/topbar/models/topbar.model';
+import { AuthService } from '@modules/auth/services/auth.service';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -36,6 +37,7 @@ import {
 export class TopbarComponent {
   private readonly document = inject(DOCUMENT);
   private readonly themeService = inject(ThemeService);
+  private readonly authService = inject(AuthService);
 
   protected readonly dropdowns = TOPBAR_CONSTANTS.DROPDOWNS;
   protected readonly isDarkMode = this.themeService.isDarkMode;
@@ -86,10 +88,7 @@ export class TopbarComponent {
 
   protected logout(): void {
     this.closeDropdowns();
-    console.info(
-      TOPBAR_CONSTANTS.MESSAGES.SIMULATED_LOGOUT,
-      this.currentUser().name,
-    );
+    this.authService.logout().subscribe();
   }
 
   protected async toggleFullscreen(): Promise<void> {
