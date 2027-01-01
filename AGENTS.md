@@ -113,9 +113,10 @@ Cada módulo em `@modules/<contexto>/<entidade>` deve seguir uma organização p
 ## Diretrizes para Agentes ao Alterar o Código
 
 1. Respeitar o escopo: Alterar apenas os arquivos necessários para a tarefa solicitada, mantendo a consistência com os módulos vizinhos.
-2. Não introduzir duplicação: Antes de criar nova lógica HTTP, paginação, rotas ou formatação, verificar se já existe abstração em `@core` ou `@shared`.
+2. Não introduzir duplicação: Antes de criar nova lógica HTTP, paginação, rotas, formatação ou elementos de UI (`input`, `select`, `label`, `button`, `table`), verificar se já existe abstração em `@core` ou componente em `@shared/components/` e reutilizá-lo obrigatoriamente.
 3. Preservar convenções do projeto: Usar path aliases, sufixo `Component`, `as const` em constantes, `pnpm` nos comandos e regras do `.prettierrc` (`80` colunas, `;`, aspas simples).
 4. Validar alterações: Revisar tipagem TypeScript, imports não utilizados, quebras de contrato com modelos/serviços e impacto nos testes.
+5. Garantir compatibilidade Light/Dark: Toda alteração de template/estilo deve incluir classes `dark:*` equivalentes, preservando contraste e consistência visual nos dois temas.
 
 ---
 
@@ -128,3 +129,20 @@ Não leia, modifique ou indexe os seguintes caminhos ao analisar o projeto:
 * `dist/`
 * `pnpm-lock.yaml`
 * `public/assets/scss/` (arquivos base de tema de terceiros)
+
+### Uso Obrigatório de Componentes Compartilhados (`@shared`)
+
+Antes de escrever elementos HTML nativos (`<input>`, `<select>`, `<textarea>`, `<label>`, `<button>`, `<table>`), **verificar sempre se já existe componente em `@shared/components/`** e reutilizá-lo:
+
+* **Formulários e filtros (`*-form`, `*-filter`):** utilizar obrigatoriamente os componentes de `@shared/components/form/` (`app-form-input`, `app-form-select`, `app-form-checkbox`, `app-form-radio`, `app-form-switch`, `app-form-textarea`) em vez de `<label>` + `<input>`/`<select>`/`<textarea>` puros. Caso falte algum tipo de campo reutilizável, criá-lo primeiro em `@shared/components/form/` implementando `ControlValueAccessor`.
+* **Botões e ações:** utilizar `app-button` (`@shared/components/button`) e `app-dropdown-button` (`@shared/components/dropdown-button`) em vez de estilizar `<button>` manualmente em telas de domínio.
+* **Listagens (`*-list`):** utilizar os componentes de `@shared/components/table/` (`app-data-table`, `app-table-search`, `app-table-active-filters`, `app-table-pagination`).
+* **Exceção:** elementos nativos são permitidos **dentro** dos próprios componentes de `@shared` quando encapsulam controles internos com layout específico (ex.: o input com ícone do `TableSearchComponent` ou o select compacto inline do `TablePaginationComponent`).
+
+### Suporte Obrigatório a Tema Claro e Escuro (Light / Dark Mode)
+
+Todo componente, tela ou elemento visual criado ou alterado deve funcionar corretamente nos **modos claro e escuro** do sistema:
+
+* **Sempre parear classes Tailwind com `dark:*`** para fundos (`bg-*` / `dark:bg-*`), textos (`text-*` / `dark:text-*`), bordas (`border-*` / `dark:border-*`), divisores (`divide-*` / `dark:divide-*`) e estados de interação (`hover:*` / `dark:hover:*`).
+* **Evitar cores fixas que quebrem o contraste no modo escuro** (ex.: nunca usar `text-gray-800` ou `bg-white` sem seu equivalente `dark:text-gray-200` / `dark:bg-gray-800`).
+* **Validar legibilidade** de labels, placeholders, ícones, badges, dropdowns, tabelas e mensagens de erro nos dois temas.
