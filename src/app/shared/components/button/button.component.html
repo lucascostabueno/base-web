@@ -1,0 +1,25 @@
+<button
+  [type]="type()"
+  [class]="buttonClasses()"
+  [disabled]="disabled()"
+  (click)="onClick($event)"
+>
+  @if (icon()) {
+    <i [class]="icon() + ' text-base'"></i>
+  }
+
+  @if (label()) {
+    <span>{{ label() }}</span>
+  }
+
+  @if (hasBadge()) {
+    <span
+      class="inline-flex items-center justify-center min-w-5 h-5 px-1 text-xs font-semibold leading-none tabular-nums text-center rounded-full bg-primary/10 text-primary"
+      >{{ badge() }}</span
+    >
+  }
+
+  @if (trailingIcon()) {
+    <i [class]="trailingIcon() + ' text-sm'"></i>
+  }
+</button>
