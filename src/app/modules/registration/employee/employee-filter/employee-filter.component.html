@@ -1,1 +1,40 @@
-<p>employee-filter works!</p>
+<form
+  [formGroup]="form"
+  (ngSubmit)="onApply()"
+  class="p-4 border-t border-gray-200 dark:border-gray-700 bg-gray-50/70 dark:bg-gray-800/50 rounded-b-md"
+>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <app-form-select
+      selectId="filter-status"
+      label="Status"
+      [options]="statusOptions"
+      formControlName="status"
+    />
+
+    <app-form-input
+      inputId="filter-role"
+      label="Cargo"
+      placeholder="Ex.: Analista"
+      formControlName="role"
+    />
+
+    <app-form-input
+      inputId="filter-admission-start"
+      label="Admissão (Início)"
+      type="date"
+      formControlName="admissionDateStart"
+    />
+
+    <app-form-input
+      inputId="filter-admission-end"
+      label="Admissão (Fim)"
+      type="date"
+      formControlName="admissionDateEnd"
+    />
+  </div>
+
+  <div class="mt-4 flex items-center justify-end gap-2">
+    <app-button label="Limpar" variant="ghost" (clicked)="onClear()" />
+    <app-button label="Aplicar filtros" variant="primary" type="submit" />
+  </div>
+</form>

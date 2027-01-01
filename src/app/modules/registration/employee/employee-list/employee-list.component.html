@@ -1,1 +1,80 @@
-<p>employee-list works!</p>
+<div class="flex flex-col gap-6">
+  <div class="card">
+    <div class="p-4 flex flex-wrap items-center justify-between gap-3">
+      <app-button
+        label="Filtros"
+        variant="outline"
+        icon="mgc_filter_line"
+        [badge]="activeFilters().length"
+        (clicked)="toggleFilters()"
+      />
+
+      <div class="flex items-center gap-2">
+        <app-dropdown-button
+          label="Exportar"
+          icon="mgc_download_2_line"
+          [items]="exportItems"
+          (itemSelected)="onExport($event)"
+        />
+
+        <app-button
+          label="Novo"
+          variant="primary"
+          icon="mgc_add_line"
+          (clicked)="onCreate()"
+        />
+      </div>
+    </div>
+
+    <app-table-active-filters
+      [filters]="activeFilters()"
+      (remove)="onRemoveFilter($event)"
+    />
+
+    @if (showFilters()) {
+      <app-employee-filter
+        [filter]="filter()"
+        (applyFilter)="onApplyFilter($event)"
+        (clearFilter)="onClearFilter()"
+      />
+    }
+  </div>
+
+  <div class="card overflow-hidden">
+    <div class="py-3 px-4">
+      <app-table-search
+        inputId="employee-search"
+        placeholder="Pesquisar colaboradores..."
+        [value]="filter().search ?? ''"
+        (searchChange)="onSearchChange($event)"
+      />
+    </div>
+
+    <app-data-table
+      [columns]="columns"
+      [data]="pageData().content"
+      [selectedIds]="selectedIds()"
+      [sort]="sort()"
+      (sortChange)="onSortChange($event)"
+      (selectionChange)="onSelectionChange($event)"
+    >
+      <ng-template #actions let-employee>
+        <button
+          type="button"
+          class="text-primary hover:text-sky-700"
+          (click)="onDelete(employee)"
+        >
+          Excluir
+        </button>
+      </ng-template>
+    </app-data-table>
+
+    <app-table-pagination
+      [page]="pageData().number"
+      [size]="pageData().size"
+      [totalElements]="pageData().totalElements"
+      [totalPages]="pageData().totalPages"
+      (pageChange)="onPageChange($event)"
+    />
+  </div>
+</div>
