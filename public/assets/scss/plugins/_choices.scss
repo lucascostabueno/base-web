@@ -1,7 +1,3 @@
-//
-// _choices.scss
-//
-
 select.selectize,
 select.search-select {
     @apply hidden;
@@ -38,7 +34,6 @@ select.search-select {
     transform: scale(1) translateY(0) !important
 }
 
-//
 .nice-select,
 .nice-select.open {
     @apply dark:bg-gray-800 dark:border-gray-700;

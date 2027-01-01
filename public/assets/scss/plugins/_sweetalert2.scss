@@ -1,8 +1,3 @@
-//
-// SweetAlert2.scss
-//
-
-// Popup
 .swal2-popup {
   @apply bg-white rounded-sm;
 
@@ -39,14 +34,12 @@
 	}
 }
 
-// Container
 .swal2-container {
 	&.swal2-shown {
     @apply bg-gray-800;
 		opacity: 0.5;
 	}
 
-	// Content
 	.swal2-html-container {
 		max-height: 200px;
 		overflow: auto;
@@ -54,15 +47,12 @@
 }
 
 
-// State Colors
 .swal2-icon {
 
-	// Warning
 	&.swal2-warning {
 		@apply border-warning text-warning;
 	}
 
-	// Error
 	&.swal2-error {
 		@apply border-danger text-danger;
 
@@ -71,7 +61,6 @@
 		}
 	}
 
-	// Success
 	&.swal2-success {
 		@apply border-success text-success;
 
@@ -84,12 +73,10 @@
 		}
 	}
 
-	// Info
 	&.swal2-info {
 		@apply border-info text-info;
 	}
 
-	// Question
 	&.swal2-question {
 		@apply border-primary;
 		@apply text-primary;

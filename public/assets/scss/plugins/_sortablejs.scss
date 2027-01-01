@@ -1,8 +1,3 @@
-// 
-// _sortablejs.scss
-// 
-
-
 .nested-list{
     .list-group-item{
         @apply bg-primary/5 border-primary/5;
@@ -12,7 +7,6 @@
 .nested-list, .nested-1, .nested-2, .nested-3{
     margin-top: 5px;
 }
-
 
 .nested-sortable-handle{
     .handle{

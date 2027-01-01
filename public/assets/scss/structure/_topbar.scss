@@ -1,7 +1,3 @@
-//
-// _topbar.scss
-//
-
 .app-header {
     @apply sticky top-0 shadow-sm;
     z-index: 35;
@@ -36,7 +32,6 @@
     }
 }
 
-// Topbar light/Dark Mode icon 
 html[data-mode="dark"] {
     #light-dark-mode {
         .mgc_moon_line {
@@ -47,14 +42,12 @@ html[data-mode="dark"] {
     }
 }
 
-// Fullscreen exit icon
 .fullscreen-enable {
     .mgc_fullscreen_line::before {
         content: "\ECE3";
     }
 }
 
-// Full Size Sidenav (Hide Sidenav | Open Sidenav with Backdrop) 
 html[data-sidenav-view="mobile"] {
     .app-header {
         .logo-box {
@@ -62,8 +55,6 @@ html[data-sidenav-view="mobile"] {
         }
     }
 }
-
-// Topbar Logo
 
 html[data-mode="dark"],
 html[data-menu-color="brand"],
