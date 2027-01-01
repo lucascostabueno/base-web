@@ -1,0 +1,119 @@
+<div class="overflow-x-auto border-t border-gray-200 dark:border-gray-700">
+  <div class="min-w-full inline-block align-middle">
+    <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+      <thead class="bg-gray-50 dark:bg-gray-700">
+        <tr>
+          @if (selectable()) {
+            <th scope="col" class="py-3 px-4 pe-0 w-10">
+              <div class="flex items-center h-5">
+                <input
+                  type="checkbox"
+                  class="form-checkbox rounded"
+                  aria-label="Selecionar todos"
+                  [checked]="isAllSelected()"
+                  (change)="toggleAll()"
+                />
+              </div>
+            </th>
+          }
+
+          @for (column of columns(); track column.key) {
+            <th
+              scope="col"
+              class="px-6 py-3 text-xs font-medium text-gray-500 dark:text-gray-300 uppercase select-none"
+              [class]="getAlignmentClass(column.align)"
+              [class.cursor-pointer]="column.sortable"
+              (click)="onSort(column)"
+            >
+              <div class="inline-flex items-center gap-1.5">
+                <span>{{ column.label }}</span>
+
+                @if (column.sortable) {
+                  <span class="inline-flex flex-col text-gray-400">
+                    <svg
+                      class="w-2 h-2 -mb-0.5"
+                      [class.text-primary]="isSortedBy(column.key, 'asc')"
+                      viewBox="0 0 10 6"
+                      fill="currentColor"
+                    >
+                      <path d="M5 0L10 6H0L5 0Z" />
+                    </svg>
+                    <svg
+                      class="w-2 h-2"
+                      [class.text-primary]="isSortedBy(column.key, 'desc')"
+                      viewBox="0 0 10 6"
+                      fill="currentColor"
+                    >
+                      <path d="M5 6L0 0H10L5 6Z" />
+                    </svg>
+                  </span>
+                }
+              </div>
+            </th>
+          }
+
+          @if (hasActions()) {
+            <th
+              scope="col"
+              class="px-6 py-3 text-end text-xs font-medium text-gray-500 dark:text-gray-300 uppercase"
+            >
+              {{ actionsHeader() }}
+            </th>
+          }
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (row of data(); track row.id) {
+          <tr
+            class="odd:bg-white even:bg-gray-100 hover:bg-gray-100 dark:odd:bg-gray-800 dark:even:bg-gray-700 dark:hover:bg-gray-700"
+          >
+            @if (selectable()) {
+              <td class="py-3 ps-4">
+                <div class="flex items-center h-5">
+                  <input
+                    type="checkbox"
+                    class="form-checkbox rounded"
+                    [attr.aria-label]="'Selecionar registro ' + row.id"
+                    [checked]="isRowSelected(row.id)"
+                    (change)="toggleRow(row.id)"
+                  />
+                </div>
+              </td>
+            }
+
+            @for (column of columns(); track column.key; let isFirst = $first) {
+              <td
+                class="px-6 py-4 whitespace-nowrap text-sm text-gray-800 dark:text-gray-200"
+                [class]="getAlignmentClass(column.align)"
+                [class.font-medium]="isFirst"
+              >
+                {{ getCellValue(row, column.key) }}
+              </td>
+            }
+
+            @if (actionsTemplate(); as template) {
+              <td
+                class="px-6 py-4 whitespace-nowrap text-end text-sm font-medium"
+              >
+                <ng-container
+                  [ngTemplateOutlet]="template"
+                  [ngTemplateOutletContext]="{ $implicit: row }"
+                />
+              </td>
+            }
+          </tr>
+        } @empty {
+          <tr>
+            <td
+              [attr.colspan]="totalColumns()"
+              class="px-6 py-8 text-center text-sm text-gray-500 dark:text-gray-400"
+            >
+              {{ emptyMessage() }}
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

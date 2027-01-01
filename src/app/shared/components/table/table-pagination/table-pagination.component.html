@@ -1,0 +1,84 @@
+<div
+  class="py-3 px-4 border-t border-gray-200 dark:border-gray-700 flex flex-wrap items-center justify-between gap-4"
+>
+  <p class="text-sm text-gray-400 dark:text-gray-400">
+    Mostrando
+    <span class="font-semibold text-gray-500 dark:text-gray-200">
+      {{ startItem() }}
+    </span>
+    a
+    <span class="font-semibold text-gray-500 dark:text-gray-200">
+      {{ endItem() }}
+    </span>
+    de
+    <span class="font-semibold text-gray-500 dark:text-gray-200">
+      {{ totalElements() }}
+    </span>
+    resultados
+  </p>
+
+  <div class="flex flex-wrap items-center gap-3">
+    <div class="flex items-center gap-2">
+      <label
+        for="table-page-size"
+        class="text-sm text-gray-400 dark:text-gray-400 whitespace-nowrap"
+      >
+        Por página:
+      </label>
+      <select
+        id="table-page-size"
+        class="form-select w-auto py-1.5 ps-3 pe-8 text-sm"
+        [value]="size()"
+        (change)="onSizeChange($event)"
+      >
+        @for (option of pageSizeOptions(); track option) {
+          <option [value]="option" [selected]="option === size()">
+            {{ option }}
+          </option>
+        }
+      </select>
+    </div>
+
+    <nav
+      class="inline-flex items-center rounded-md overflow-hidden border border-gray-200 dark:border-gray-700 divide-x divide-gray-200 dark:divide-gray-700"
+      aria-label="Paginação"
+    >
+      <button
+        type="button"
+        class="px-3.5 py-2 text-sm font-medium text-gray-600 bg-white hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
+        [disabled]="!hasPrevious()"
+        (click)="goToPage(page() - 1)"
+      >
+        Anterior
+      </button>
+
+      @for (pageNumber of pages(); track pageNumber) {
+        <button
+          type="button"
+          class="px-3.5 py-2 text-sm font-medium"
+          [class.text-white]="pageNumber === page()"
+          [class.bg-primary]="pageNumber === page()"
+          [class.text-gray-600]="pageNumber !== page()"
+          [class.bg-white]="pageNumber !== page()"
+          [class.hover:bg-gray-50]="pageNumber !== page()"
+          [class.dark:bg-gray-800]="pageNumber !== page()"
+          [class.dark:text-gray-300]="pageNumber !== page()"
+          [class.dark:hover:bg-gray-700]="pageNumber !== page()"
+          [attr.aria-current]="pageNumber === page() ? 'page' : null"
+          (click)="goToPage(pageNumber)"
+        >
+          {{ pageNumber + 1 }}
+        </button>
+      }
+
+      <button
+        type="button"
+        class="px-3.5 py-2 text-sm font-medium text-gray-600 bg-white hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
+        [disabled]="!hasNext()"
+        (click)="goToPage(page() + 1)"
+      >
+        Próximo
+      </button>
+    </nav>
+  </div>
+</div>

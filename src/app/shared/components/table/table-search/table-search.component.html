@@ -1,0 +1,27 @@
+<div class="relative max-w-xs w-full">
+  <label [for]="inputId()" class="sr-only">{{ placeholder() }}</label>
+  <input
+    type="text"
+    [id]="inputId()"
+    class="form-input ps-11 pe-9"
+    [value]="value()"
+    [placeholder]="placeholder()"
+    (input)="onInput($event)"
+  />
+  <div
+    class="absolute inset-y-0 start-0 flex items-center pointer-events-none ps-4"
+  >
+    <i class="mgc_search_line text-gray-400 text-base"></i>
+  </div>
+
+  @if (value()) {
+    <button
+      type="button"
+      class="absolute inset-y-0 end-0 flex items-center pe-3 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
+      aria-label="Limpar pesquisa"
+      (click)="clear()"
+    >
+      <i class="mgc_close_line text-sm"></i>
+    </button>
+  }
+</div>
