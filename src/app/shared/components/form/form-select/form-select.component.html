@@ -1,0 +1,29 @@
+<div>
+  @if (label()) {
+    <label
+      [attr.for]="selectId()"
+      class="text-gray-800 dark:text-gray-200 text-sm font-medium inline-block mb-2"
+    >
+      {{ label() }}
+    </label>
+  }
+  <select
+    [id]="selectId()"
+    [name]="name()"
+    [disabled]="isDisabled()"
+    [value]="value()"
+    class="form-select"
+    (change)="handleChange($event)"
+    (blur)="handleBlur()"
+  >
+    @for (option of options(); track option.value) {
+      <option
+        [value]="option.value"
+        [disabled]="option.disabled"
+        [selected]="option.value === value()"
+      >
+        {{ option.label }}
+      </option>
+    }
+  </select>
+</div>
