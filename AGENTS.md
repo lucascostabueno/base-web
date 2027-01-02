@@ -9,7 +9,7 @@ O base-web é a base frontend em Angular 22 e TypeScript 6, estruturada para man
 ## Stack e Comandos Principais
 
 * Framework / Linguagem: Angular 22 (`standalone` por padrão), TypeScript 6, RxJS
-* Estilos: SCSS, Tailwind CSS (`@frostui/tailwindcss`, `preline`), `public/assets/scss`
+* Estilos: SCSS, Tailwind CSS (`@frostui/tailwindcss`, `preline`), `src/styles`
 * Testes: Vitest (`@angular/build:unit-test`)
 * Gerenciador de pacotes: `pnpm` (utilizar sempre `pnpm` em vez de `npm` ou `yarn`)
 
@@ -128,7 +128,7 @@ Não leia, modifique ou indexe os seguintes caminhos ao analisar o projeto:
 * `.angular/`
 * `dist/`
 * `pnpm-lock.yaml`
-* `public/assets/scss/` (arquivos base de tema de terceiros)
+* `src/styles` (arquivos base de tema de terceiros)
 
 ### Uso Obrigatório de Componentes Compartilhados (`@shared`)
 

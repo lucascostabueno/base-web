@@ -34,7 +34,7 @@
             ],
             "stylePreprocessorOptions": {
               "includePaths": [
-                "public/assets/scss"
+                "src/styles"
               ]
             },
             "scripts": [

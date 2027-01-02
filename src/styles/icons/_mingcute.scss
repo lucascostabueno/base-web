@@ -1,10 +1,11 @@
 @font-face {
-  font-family: 'MingCute';
-  src:  url('../../fonts/MingCute.eot?qqxbo3');
-  src:  url('../../fonts/MingCute.eot?qqxbo3#iefix') format('embedded-opentype'),
-    url('../../fonts/MingCute.ttf?qqxbo3') format('truetype'),
-    url('../../fonts/MingCute.woff?qqxbo3') format('woff'),
-    url('../../fonts/MingCute.svg?qqxbo3#MingCute') format('svg');
+  font-family: "MingCute";
+  src: url("/assets/fonts/MingCute.eot");
+  src:
+    url("/assets/fonts/MingCute.eot?#iefix") format("embedded-opentype"),
+    url("/assets/fonts/MingCute.woff") format("woff"),
+    url("/assets/fonts/MingCute.ttf") format("truetype"),
+    url("/assets/fonts/MingCute.svg#MingCute") format("svg");
   font-weight: normal;
   font-style: normal;
   font-display: block;
